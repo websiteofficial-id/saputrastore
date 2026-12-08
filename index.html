@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21130e">
+
+<title>SAPUTRA STORE | Free Fire Marketplace</title>
+
+<style>
+:root {
+    --dark: #21130e;
+    --dark2: #321d13;
+    --brown: #493020;
+    --gold: #c6a477;
+    --cream: #f0e3cf;
+    --white: #fffaf1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--dark);
+    color: var(--white);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 15px clamp(20px, 7vw, 110px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: #eee2ce;
+    color: var(--brown);
+}
+
+.brand {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(15px, 3vw, 35px);
+}
+
+.nav-links a {
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: #a67b4e;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 650px;
+
+    padding: 85px clamp(24px, 8vw, 125px);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr);
+    align-items: center;
+    gap: clamp(30px, 7vw, 100px);
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 50%,
+            rgba(148, 91, 53, .25),
+            transparent 45%
+        ),
+        linear-gradient(
+            110deg,
+            #21130e,
+            #382219 65%,
+            #1c100c
+        );
+}
+
+/* DECORATION */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 450px;
+    height: 450px;
+
+    top: 10%;
+    right: 5%;
+
+    border: 1px solid rgba(198,164,119,.08);
+    border-radius: 50%;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 350px;
+    height: 350px;
+
+    bottom: -200px;
+    left: -100px;
+
+    background: rgba(153,99,59,.12);
+    filter: blur(80px);
+    border-radius: 50%;
+}
+
+/* HERO TEXT */
+
+.hero-content {
+    width: 100%;
+    max-width: 580px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: clamp(9px, 1.2vw, 12px);
+    font-weight: 800;
+    letter-spacing: clamp(2px, .5vw, 5px);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: var(--cream);
+
+    font-size: clamp(65px, 8.5vw, 112px);
+    font-weight: 950;
+    line-height: .86;
+    letter-spacing: -.065em;
+
+    overflow-wrap: normal;
+}
+
+.hero h1 span {
+    display: block;
+}
+
+.hero h1 .gold {
+    color: var(--gold);
+}
+
+.description {
+    max-width: 420px;
+    margin-top: 28px;
+
+    color: #c5b2a0;
+    font-size: clamp(12px, 1.2vw, 15px);
+    line-height: 1.9;
+}
+
+/* HERO BUTTONS */
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn {
+    min-height: 48px;
+    padding: 14px 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    transition: .25s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #28180f;
+}
+
+.btn-secondary {
+    color: var(--cream);
+    border: 1px solid var(--gold);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+}
+
+/* =========================
+   LOGO CONTAINER
+========================= */
+
+.hero-visual {
+    width: 100%;
+    max-width: 440px;
+
+    justify-self: center;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+}
+
+/* LOGO GLOW */
+
+.logo-glow {
+    position: absolute;
+    z-index: 0;
+
+    width: 75%;
+    aspect-ratio: 1;
+
+    background: rgba(190,139,87,.22);
+    filter: blur(75px);
+    border-radius: 50%;
+}
+
+/* LOGO FRAME */
+
+.logo-frame {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    /* KEEMPAT SUDUT MELENGKUNG */
+    border-radius: clamp(20px, 3vw, 36px);
+
+    border: 1px solid rgba(225,190,147,.45);
+
+    background: #482b1c;
+
+    box-shadow:
+        0 25px 65px rgba(0,0,0,.4),
+        0 0 30px rgba(198,164,119,.08);
+
+    transition: .35s;
+}
+
+.logo-frame:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 30px 75px rgba(0,0,0,.5);
+}
+
+.main-logo {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    /* MEMASTIKAN SUDUT GAMBAR IKUT MELENGKUNG */
+    border-radius: inherit;
+}
+
+/* SIDE LABEL */
+
+.side-label {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+
+    color: #bda78f;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+/* BOTTOM INFO */
+
+.bottom-info {
+    position: absolute;
+    bottom: 28px;
+    left: clamp(24px, 8vw, 125px);
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #bda995;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #a7bd82;
+
+    box-shadow: 0 0 12px rgba(167,189,130,.3);
+}
+
+/* =========================
+   MENU SECTION
+========================= */
+
+.menu-section {
+    width: 100%;
+    padding: 85px clamp(20px, 7vw, 110px);
+
+    background: #f0e6d8;
+    color: #37251a;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-title small {
+    color: #96734e;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.section-title h2 {
+    margin-top: 12px;
+    color: #493020;
+    font-size: clamp(25px, 4vw, 36px);
+}
+
+.section-title p {
+    margin-top: 10px;
+    color: #89796c;
+    font-size: 13px;
+}
+
+/* MENU GRID */
+
+.menu-grid {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* MENU CARD */
+
+.menu-card {
+    min-width: 0;
+    padding: 30px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    background: #fffaf2;
+
+    border: 1px solid rgba(103,72,47,.13);
+    border-radius: 14px;
+
+    transition: .3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 15px 35px rgba(50,30,18,.12);
+}
+
+/* ICON */
+
+.menu-icon {
+    width: 76px;
+    height: 76px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        145deg,
+        #9b7858,
+        #513622
+    );
+
+    font-size: 31px;
+}
+
+/* CARD TEXT */
+
+.menu-card h3 {
+    color: #493020;
+    font-size: 17px;
+}
+
+.menu-card p {
+    flex: 1;
+
+    max-width: 260px;
+    margin: 13px 0 22px;
+
+    color: #8b796a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CARD BUTTON */
+
+.menu-card a {
+    width: 100%;
+    max-width: 220px;
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 15px;
+
+    background: linear-gradient(
+        110deg,
+        #8d6849,
+        #513622
+    );
+
+    color: white;
+
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .5px;
+
+    text-decoration: none;
+    transition: .25s;
+}
+
+.menu-card a:hover {
+    filter: brightness(1.2);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    width: 100%;
+    padding: 35px 20px;
+
+    background: #1b100c;
+
+    color: #a99582;
+    font-size: 11px;
+    line-height: 2.2;
+    text-align: center;
+}
+
+footer strong {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 570px;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(240px, .8fr);
+
+        gap: 25px;
+
+        padding: 65px 5%;
+    }
+
+    .hero h1 {
+        font-size: clamp(60px, 9vw, 85px);
+    }
+
+    .hero-visual {
+        max-width: 340px;
+    }
+
+    .side-label {
+        right: 12px;
+        font-size: 8px;
+    }
+
+    .menu-section {
+        padding: 65px 5%;
+    }
+
+    .menu-grid {
+        gap: 14px;
+    }
+
+    .menu-card {
+        padding: 25px 14px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        min-height: 64px;
+        padding: 12px 18px;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 10px;
+        letter-spacing: 1.3px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    /* HERO */
+
+    .hero {
+        min-height: auto;
+
+        display: grid;
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 55px 25px 65px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .eyebrow {
+        margin-bottom: 22px;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 16vw, 90px);
+        letter-spacing: -4px;
+        line-height: .88;
+    }
+
+    .description {
+        max-width: 390px;
+        margin-top: 22px;
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    /* BUTTON */
+
+    .actions {
+        margin-top: 23px;
+        gap: 10px;
+    }
+
+    .btn {
+        min-height: 45px;
+        padding: 12px 15px;
+        font-size: 9px;
+    }
+
+    /* LOGO */
+
+    .hero-visual {
+        width: min(100%, 350px);
+        max-width: 350px;
+
+        padding: 8px;
+        margin: 5px auto 10px;
+    }
+
+    .logo-frame {
+        border-radius: 25px;
+    }
+
+    .logo-glow {
+        width: 80%;
+    }
+
+    /* SIDE LABEL */
+
+    .side-label {
+        right: 10px;
+        font-size: 7px;
+        letter-spacing: 3px;
+    }
+
+    /* BOTTOM INFO */
+
+    .bottom-info {
+        position: relative;
+        left: auto;
+        bottom: auto;
+
+        margin-top: 0;
+
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    /* MENU */
+
+    .menu-section {
+        padding: 55px 20px;
+    }
+
+    .section-title {
+        margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 15px;
+    }
+
+    .menu-card {
+        padding: 25px 20px;
+    }
+
+    .menu-card p {
+        min-height: auto;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        padding: 12px;
+    }
+
+    .brand {
+        font-size: 9px;
+        letter-spacing: .8px;
+    }
+
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .hero {
+        padding: 45px 19px 55px;
+    }
+
+    .hero h1 {
+        font-size: clamp(58px, 16vw, 68px);
+        letter-spacing: -3px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .description {
+        font-size: 11px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 12px;
+        font-size: 8px;
+    }
+
+    .hero-visual {
+        width: 90%;
+    }
+
+    .logo-frame {
+        border-radius: 21px;
+    }
+
+    .side-label {
+        right: 5px;
+        font-size: 6px;
+    }
+}
+
+/* =========================
+   LANDSCAPE PHONE
+========================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .hero {
+        min-height: 520px;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 45px;
+        padding-bottom: 55px;
+    }
+
+    .hero-visual {
+        max-width: 250px;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 8vw, 75px);
+    }
+
+    .bottom-info {
+        bottom: 15px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="brand">
+        SAPUTRA STORE
+    </div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            FREE FIRE ACCOUNT MARKETPLACE
+        </div>
+
+        <h1>
+            <span>BUY.</span>
+            <span>SELL.</span>
+            <span class="gold">OWN.</span>
+        </h1>
+
+        <p class="description">
+            Temukan akun Free Fire impianmu atau
+            jual akun milikmu bersama SAPUTRA STORE.
+            Marketplace untuk para pemain Free Fire.
+        </p>
+
+        <div class="actions">
+
+            <a href="#menu" class="btn btn-primary">
+                EXPLORE US ↗
+            </a>
+
+            <a
+                href="https://wa.me/6281228044731"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+            >
+                CONTACT ADMIN
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGO SAPUTRA STORE -->
+
+    <div class="hero-visual">
+
+        <div class="logo-glow"></div>
+
+        <div class="logo-frame">
+
+            <img
+                src="logo-saputra.jpg"
+                alt="Logo SAPUTRA STORE"
+                class="main-logo"
+            >
+
+        </div>
+
+    </div>
+
+
+    <div class="side-label">
+        BUY • SELL • OWN • SAPUTRA STORE
+    </div>
+
+
+    <div class="bottom-info">
+
+        <span class="status-dot"></span>
+
+        FREE FIRE ACCOUNT MARKETPLACE
+
+    </div>
+
+</section>
+
+
+<!-- THREE MENU SECTION -->
+
+<section class="menu-section" id="menu">
+
+    <div class="section-title">
+
+        <small>CONNECT WITH US</small>
+
+        <h2>Our Community</h2>
+
+        <p>
+            Stay connected with SAPUTRA STORE.
+        </p>
+
+    </div>
+
+
+    <div class="menu-grid">
+
+
+        <!-- LINK SALURAN -->
+
+        <article class="menu-card">
+
+            <div class="menu-icon">
+                📢
+            </div>
+
+            <h3>Link Saluran</h3>
+
+            <p>
+                Ikuti informasi dan update terbaru
+                dari SAPUTRA STORE.
+            </p>
+
+            <a
+                href="https://whatsapp.com/channel/0029VbE8zWpFcowC7OlkWq1Y"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                BUKA SALURAN ↗
+            </a>
+
+        </article>
+
+
+        <!-- LINK GRUP -->
+
+        <article class="menu-card">
+
+            <div class="menu-icon">
+                👥
+            </div>
+
+            <h3>Link Grup</h3>
+
+            <p>
+                Bergabung dengan komunitas
+                SAPUTRA STORE.
+            </p>
+
+            <a
+                href="https://chat.whatsapp.com/KxyKe4E7wKl8odd5mJNfaF?s=cl&p=a&iam=2"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GABUNG GRUP ↗
+            </a>
+
+        </article>
+
+
+        <!-- WHATSAPP ADMIN -->
+
+        <article class="menu-card">
+
+            <div class="menu-icon">
+                💬
+            </div>
+
+            <h3>Nomor WhatsApp</h3>
+
+            <p>
+                Hubungi admin untuk informasi
+                jual beli akun Free Fire.
+            </p>
+
+            <a
+                href="https://wa.me/6281228044731"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                HUBUNGI ADMIN ↗
+            </a>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="about">
+
+    <strong>SAPUTRA STORE</strong>
+
+    <br>
+
+    BUY. SELL. OWN.
+
+    <br>
+
+    © <span id="year"></span> All Rights Reserved.
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
